@@ -1,0 +1,16 @@
+name: buildchain-guard
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fail on build-chain malware signatures (grep only, runs no repo code)
+        run: bash .github/scripts/buildchain-guard.sh
